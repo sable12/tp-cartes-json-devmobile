@@ -12,7 +12,7 @@ export function CardList() {
       title={item.title}
       description={item.description}
       image={item.image}
-      url={item.url}
+      url={item.url}//ajout de lurl
     />
   );
 

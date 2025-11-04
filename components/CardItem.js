@@ -2,16 +2,24 @@ import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 // export par défaut
 export default function CardItem({ title, description, image, url }) {
+/**
+   * Gère le clic sur le bouton "En savoir plus"
+   * Vérifie si l'URL peut être ouverte et l'ouvre dans le navigateur
+   */
   const handlePress = () => {
+    // Vérifie si une URL est fournie
     if (url) {
+        // Vérifie si l'appareil peut ouvrir cette URL
       Linking.canOpenURL(url).then(supported => {
+        // Si l'URL est supportée, on l'ouvre
         if (supported) {
           Linking.openURL(url);
         } else {
+        // Si l'URL n'est pas supportée, on affiche un message d'erreur
           console.log("Impossible d'ouvrir l'URL: " + url);
         }
       }).catch(err => console.error("Erreur lors de l'ouverture de l'URL: ", err));
-    }
+    }// Gestion des erreurs lors de l'ouverture de l'URL
   };
   return (
     <View style={styles.card}>
@@ -19,6 +27,7 @@ export default function CardItem({ title, description, image, url }) {
       <View style={styles.body}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.desc}>{description}</Text>
+        {/* Bouton cliquable pour en savoir plus */}
         <TouchableOpacity style={styles.button} onPress={handlePress}>
           <Text style={styles.buttonText}>En savoir plus</Text>
         </TouchableOpacity>
